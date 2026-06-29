@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modern Authentication Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#121c28",
+                      "on-tertiary-fixed-variant": "#404754",
+                      "on-tertiary-fixed": "#151c27",
+                      "tertiary": "#585f6c",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-container": "#10b981",
+                      "on-secondary-container": "#596372",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#d6e0f1",
+                      "surface-dim": "#d0dbed",
+                      "on-primary-fixed-variant": "#005236",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#121c2a",
+                      "secondary": "#555f6d",
+                      "surface-container-low": "#eff4ff",
+                      "outline-variant": "#bbcabf",
+                      "secondary-fixed": "#d9e3f4",
+                      "on-secondary-fixed-variant": "#3e4755",
+                      "secondary-fixed-dim": "#bdc7d8",
+                      "on-tertiary-container": "#323946",
+                      "surface-container": "#e6eeff",
+                      "on-background": "#121c2a",
+                      "tertiary-fixed-dim": "#c0c7d6",
+                      "outline": "#6c7a71",
+                      "on-primary-container": "#00422b",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#dce2f3",
+                      "inverse-primary": "#4edea3",
+                      "surface-tint": "#006c49",
+                      "primary-fixed": "#6ffbbe",
+                      "tertiary-container": "#9ca3b2",
+                      "on-surface-variant": "#3c4a42",
+                      "inverse-surface": "#27313f",
+                      "surface-variant": "#d9e3f6",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#dee9fc",
+                      "surface": "#f8f9ff",
+                      "primary": "#006c49",
+                      "surface-container-highest": "#d9e3f6",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#002113",
+                      "primary-fixed-dim": "#4edea3",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "gutter": "24px",
+                      "2xl": "48px",
+                      "unit": "4px",
+                      "margin-desktop": "40px",
+                      "margin-mobile": "16px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "body-sm": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "headline-md": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "label-md": [
+                              "JetBrains Mono"
+                      ],
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "10px",
+                              {
+                                      "lineHeight": "14px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .shadow-soft {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            }
+        }
+    </style>
+</head>
+<body class="h-full flex items-center justify-center p-lg md:p-2xl bg-surface">
+<main class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-soft p-lg md:p-xl">
+<div class="text-center mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm hidden md:block">Sign in to your account</h1>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-sm md:hidden">Sign in to your account</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Welcome back! Please enter your details.</p>
+</div>
+<form class="space-y-lg">
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface" for="email">Email</label>
+<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:ring-opacity-50 transition-colors" id="email" name="email" placeholder="Enter your email" type="email"/>
+</div>
+<div class="space-y-sm">
+<label class="block font-label-md text-label-md text-on-surface" for="password">Password</label>
+<input class="block w-full rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 focus:ring-opacity-50 transition-colors" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-outline-variant text-primary-container focus:ring-primary-container/20" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-sm block font-body-sm text-body-sm text-on-surface-variant" for="remember-me">Remember me</label>
+</div>
+<div class="text-sm">
+<a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">Forgot password?</a>
+</div>
+</div>
+<div>
+<button class="w-full flex justify-center py-md px-lg border border-transparent rounded-lg shadow-sm font-label-md text-label-md text-on-primary bg-primary-container hover:bg-[#0ea5e9] hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-container transition-colors duration-200" type="submit">
+                    Sign in
+                </button>
+</div>
+</form>
+<div class="mt-xl">
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-sm bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant">Or continue with</span>
+</div>
+</div>
+<div class="mt-lg grid grid-cols-2 gap-md">
+<div>
+<a class="w-full inline-flex justify-center py-sm px-md border border-outline-variant rounded-lg shadow-sm bg-surface-container-lowest font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#">
+<span class="sr-only">Sign in with Google</span>
+<svg aria-hidden="true" class="h-5 w-5" viewbox="0 0 24 24">
+<path d="M12.0003 4.75C13.7703 4.75 15.3553 5.36002 16.6053 6.54998L20.0303 3.125C17.9502 1.19 15.2353 0 12.0003 0C7.31028 0 3.25527 2.69 1.28027 6.60998L5.27028 9.70498C6.21525 6.86002 8.87028 4.75 12.0003 4.75Z" fill="#EA4335"></path>
+<path d="M23.49 12.275C23.49 11.49 23.415 10.73 23.3 10H12V14.51H18.47C18.18 15.99 17.34 17.25 16.08 18.1L19.945 21.1C22.2 19.01 23.49 15.92 23.49 12.275Z" fill="#4285F4"></path>
+<path d="M5.26498 14.2949C5.02498 13.5699 4.88501 12.7999 4.88501 11.9999C4.88501 11.1999 5.01998 10.4299 5.26498 9.7049L1.275 6.60986C0.46 8.22986 0 10.0599 0 11.9999C0 13.9399 0.46 15.7699 1.28 17.3899L5.26498 14.2949Z" fill="#FBBC05"></path>
+<path d="M12.0004 24.0001C15.2404 24.0001 17.9654 22.935 19.9454 21.095L16.0804 18.095C15.0054 18.82 13.6204 19.245 12.0004 19.245C8.8704 19.245 6.21537 17.135 5.26537 14.29L1.27539 17.385C3.25539 21.31 7.3104 24.0001 12.0004 24.0001Z" fill="#34A853"></path>
+</svg>
+</a>
+</div>
+<div>
+<a class="w-full inline-flex justify-center py-sm px-md border border-outline-variant rounded-lg shadow-sm bg-surface-container-lowest font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#">
+<span class="sr-only">Sign in with GitHub</span>
+<svg aria-hidden="true" class="h-5 w-5 fill-current" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+<p class="mt-xl text-center font-body-sm text-body-sm text-on-surface-variant">
+            Don't have an account?
+            <a class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" href="#">Register now</a>
+</p>
+</main>
+</body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ExpensePro - Add Expense</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#121c28",
+                        "on-tertiary-fixed-variant": "#404754",
+                        "on-tertiary-fixed": "#151c27",
+                        "tertiary": "#585f6c",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-container": "#10b981",
+                        "on-secondary-container": "#596372",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#d6e0f1",
+                        "surface-dim": "#d0dbed",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#121c2a",
+                        "secondary": "#555f6d",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#bbcabf",
+                        "secondary-fixed": "#d9e3f4",
+                        "on-secondary-fixed-variant": "#3e4755",
+                        "secondary-fixed-dim": "#bdc7d8",
+                        "on-tertiary-container": "#323946",
+                        "surface-container": "#e6eeff",
+                        "on-background": "#121c2a",
+                        "tertiary-fixed-dim": "#c0c7d6",
+                        "outline": "#6c7a71",
+                        "on-primary-container": "#00422b",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#dce2f3",
+                        "inverse-primary": "#4edea3",
+                        "surface-tint": "#006c49",
+                        "primary-fixed": "#6ffbbe",
+                        "tertiary-container": "#9ca3b2",
+                        "on-surface-variant": "#3c4a42",
+                        "inverse-surface": "#27313f",
+                        "surface-variant": "#d9e3f6",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dee9fc",
+                        "surface": "#f8f9ff",
+                        "primary": "#006c49",
+                        "surface-container-highest": "#d9e3f6",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#002113",
+                        "primary-fixed-dim": "#4edea3",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "2xl": "48px",
+                        "unit": "4px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "display-lg": ["Geist"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .modal-overlay {
+            background-color: rgba(18, 28, 42, 0.4); /* on-background with opacity */
+            backdrop-filter: blur(4px);
+        }
+
+        .input-ring:focus-within {
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); /* Emerald ring */
+            border-color: #10B981;
+        }
+        
+        .custom-radio:checked {
+            background-color: #10B981;
+            border-color: #10B981;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen font-body-md text-body-md relative">
+<!-- Background Canvas (Dashboard Mock) -->
+<div class="absolute inset-0 z-0 p-lg opacity-30 pointer-events-none">
+<div class="max-w-[1440px] mx-auto grid grid-cols-12 gap-lg">
+<div class="col-span-12 h-16 bg-surface-container-lowest border-b border-outline-variant mb-lg rounded-t-xl"></div>
+<div class="col-span-3 h-[400px] bg-surface-container-lowest border border-outline-variant rounded-xl"></div>
+<div class="col-span-9 h-[400px] bg-surface-container-lowest border border-outline-variant rounded-xl"></div>
+</div>
+</div>
+<!-- Modal Overlay & Container -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-md sm:p-lg modal-overlay">
+<!-- Add Expense Modal -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden flex flex-col" style="box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);">
+<!-- Header -->
+<div class="flex justify-between items-center p-lg border-b border-outline-variant bg-surface-container-lowest">
+<h2 class="font-headline-md text-headline-md text-on-surface">Add Expense</h2>
+<button class="text-on-surface-variant hover:bg-surface-container hover:text-on-surface p-sm rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Body/Form -->
+<div class="p-lg flex flex-col gap-lg bg-surface-container-lowest">
+<!-- Amount Input -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="amount">Amount</label>
+<div class="relative flex items-center input-ring transition-all rounded-lg bg-surface-container-lowest border border-outline-variant">
+<span class="absolute left-md font-headline-lg text-headline-lg text-on-surface-variant select-none">$</span>
+<input class="w-full pl-xl pr-md py-md bg-transparent border-none focus:ring-0 font-headline-lg text-headline-lg text-on-surface placeholder:text-outline-variant rounded-lg" id="amount" min="0" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+<!-- Category Dropdown -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="category">Category</label>
+<div class="relative input-ring transition-all rounded-lg bg-surface-container-lowest border border-outline-variant">
+<select class="w-full pl-10 pr-xl py-sm bg-transparent border-none focus:ring-0 font-body-sm text-body-sm text-on-surface appearance-none cursor-pointer rounded-lg" id="category">
+<option disabled="" selected="" value="">Select category</option>
+<option value="dining">Dining</option>
+<option value="transport">Transport</option>
+<option value="software">Software</option>
+<option value="office">Office Supplies</option>
+</select>
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="category">category</span>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Date Picker -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="date">Date</label>
+<div class="relative input-ring transition-all rounded-lg bg-surface-container-lowest border border-outline-variant">
+<input class="w-full px-md py-sm bg-transparent border-none focus:ring-0 font-body-sm text-body-sm text-on-surface rounded-lg" id="date" type="date"/>
+</div>
+</div>
+</div>
+<!-- Payment Method -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Payment Method</label>
+<div class="flex gap-md">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input checked="" class="custom-radio w-4 h-4 text-primary-container border-outline-variant focus:ring-primary-container focus:ring-opacity-20 cursor-pointer" name="payment_method" type="radio" value="card"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="credit_card">credit_card</span>
+                                Card
+                            </span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="custom-radio w-4 h-4 text-primary-container border-outline-variant focus:ring-primary-container focus:ring-opacity-20 cursor-pointer" name="payment_method" type="radio" value="cash"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="payments">payments</span>
+                                Cash
+                            </span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="custom-radio w-4 h-4 text-primary-container border-outline-variant focus:ring-primary-container focus:ring-opacity-20 cursor-pointer" name="payment_method" type="radio" value="transfer"/>
+<span class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="account_balance">account_balance</span>
+                                Transfer
+                            </span>
+</label>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="description">Description</label>
+<div class="input-ring transition-all rounded-lg bg-surface-container-lowest border border-outline-variant">
+<textarea class="w-full px-md py-sm bg-transparent border-none focus:ring-0 font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant resize-none rounded-lg" id="description" placeholder="What was this expense for?" rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Footer / Actions -->
+<div class="p-lg bg-surface-container-low border-t border-outline-variant flex justify-end gap-md">
+<button class="px-lg py-sm rounded-lg font-label-md text-label-md border border-outline-variant text-on-surface bg-surface-container-lowest hover:bg-surface-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-opacity-20">
+                    Cancel
+                </button>
+<button class="px-lg py-sm rounded-lg font-label-md text-label-md bg-[#10B981] text-white hover:bg-[#059669] transition-colors focus:outline-none focus:ring-2 focus:ring-[#10B981] focus:ring-opacity-20 flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+                    Save Expense
+                </button>
+</div>
+</div>
+</div>
+</body></html>
